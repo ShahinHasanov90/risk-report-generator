@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32929.385
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "gittest", "gittest\gittest.csproj", "{DCE2ED20-2395-4F37-A88A-397BA9801A7A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DCE2ED20-2395-4F37-A88A-397BA9801A7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCE2ED20-2395-4F37-A88A-397BA9801A7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCE2ED20-2395-4F37-A88A-397BA9801A7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCE2ED20-2395-4F37-A88A-397BA9801A7A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FBE7D0E7-9AAF-4514-859F-1DC1F957F8F5}
+	EndGlobalSection
+EndGlobal
