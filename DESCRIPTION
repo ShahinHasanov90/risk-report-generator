@@ -1,0 +1,25 @@
+Package: riskreport
+Title: Automated Risk Assessment Report Generator
+Version: 0.1.0
+Authors@R:
+    person("Shahin", "Hasanov", email = "shahin@example.com",
+           role = c("aut", "cre"))
+Description: Produces PDF and HTML regulatory compliance reports from customs
+    risk scoring data. Provides parameterized R Markdown templates for daily
+    summaries, entity profiles, risk trend analysis, and audit documentation.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.2.3
+Imports:
+    rmarkdown,
+    knitr,
+    kableExtra,
+    ggplot2,
+    dplyr,
+    scales,
+    flextable
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr

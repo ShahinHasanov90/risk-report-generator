@@ -1,0 +1,82 @@
+---
+title: "Entity Risk Profile"
+subtitle: "`r params$entity_id`"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: true
+    number_sections: true
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+params:
+  entity_id: "IMP-001"
+  data_path: "data/sample_risk_scores.csv"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(dplyr)
+library(ggplot2)
+library(kableExtra)
+library(scales)
+```
+
+# Entity Overview
+
+```{r load-data}
+scores     <- load_risk_scores(params$data_path)
+entity_df  <- filter_entity(scores, params$entity_id)
+```
+
+```{r entity-stats}
+stats <- compute_summary_stats(entity_df$risk_score)
+```
+
+**Entity ID:** `r params$entity_id`
+
+| Metric | Value |
+|--------|-------|
+| Total Declarations | `r stats$n` |
+| Mean Risk Score | `r format_pct(stats$mean)` |
+| Max Risk Score | `r format_pct(stats$max)` |
+| Std Deviation | `r sprintf("%.3f", stats$sd)` |
+| High-Risk Rate | `r format_pct(stats$high_risk_pct / 100)` |
+
+# Risk Score History
+
+```{r score-trend, fig.width=8, fig.height=4}
+period_data <- aggregate_by_period(entity_df, period = "month")
+plot_risk_trend(period_data)
+```
+
+# Risk Profile by Dimension
+
+```{r radar-chart, fig.width=6, fig.height=6}
+dim_scores <- tapply(entity_df$risk_score, entity_df$risk_type, mean, na.rm = TRUE)
+if (length(dim_scores) > 0) {
+  plot_entity_radar(dim_scores, entity_label = params$entity_id)
+}
+```
+
+# Declaration History
+
+```{r declaration-table}
+table_entity_history(entity_df)
+```
+
+# Risk Type Breakdown
+
+```{r risk-types}
+risk_agg <- aggregate_by_risk_type(entity_df)
+table_rule_hit_rates(risk_agg, total_declarations = nrow(entity_df))
+```
+
+# Conclusion
+
+This profile provides a comprehensive view of the risk posture for entity **`r params$entity_id`**. Review flagged declarations and consider targeted audit actions where scores consistently exceed the high-risk threshold.
+
+---
+
+*Report generated on `r Sys.time()`.*

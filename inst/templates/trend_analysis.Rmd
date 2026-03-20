@@ -1,0 +1,101 @@
+---
+title: "Risk Trend Analysis"
+subtitle: "`r params$start_date` to `r params$end_date`"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: true
+    number_sections: true
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+params:
+  start_date: "2025-01-01"
+  end_date: "2025-12-31"
+  granularity: "monthly"
+  data_path: "data/sample_risk_scores.csv"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(dplyr)
+library(ggplot2)
+library(kableExtra)
+library(scales)
+```
+
+# Overview
+
+This report analyses risk scoring trends from **`r params$start_date`** to **`r params$end_date`** at **`r params$granularity`** granularity.
+
+```{r load-data}
+scores   <- load_risk_scores(params$data_path)
+filtered <- filter_date_range(scores, params$start_date, params$end_date)
+```
+
+```{r overall-stats}
+stats <- compute_summary_stats(filtered$risk_score)
+```
+
+# Summary Statistics
+
+| Metric | Value |
+|--------|-------|
+| Total Declarations | `r stats$n` |
+| Mean Risk Score | `r format_pct(stats$mean)` |
+| Median Risk Score | `r format_pct(stats$median)` |
+| High-Risk Rate | `r format_pct(stats$high_risk_pct / 100)` |
+
+# Risk Score Trend
+
+```{r trend-chart, fig.width=10, fig.height=5}
+period_map <- c(monthly = "month", quarterly = "quarter", daily = "day", weekly = "week")
+period_val <- unname(period_map[params$granularity])
+if (is.na(period_val)) period_val <- "month"
+
+period_data <- aggregate_by_period(filtered, period = period_val)
+plot_risk_trend(period_data)
+```
+
+# Period Comparison
+
+```{r period-table}
+table_period_comparison(period_data)
+```
+
+# Distribution Over Time
+
+```{r distribution, fig.width=8, fig.height=4}
+plot_risk_distribution(filtered)
+```
+
+# Risk Heatmap by HS Chapter
+
+```{r heatmap, fig.width=10, fig.height=6}
+if (all(c("hs_chapter", "risk_type") %in% names(filtered))) {
+  plot_risk_heatmap(filtered)
+}
+```
+
+# Top Entities
+
+```{r top-entities}
+entity_agg <- aggregate_by_entity(filtered)
+table_top_risk_entities(entity_agg, n = 15)
+```
+
+# Rule Hit Rates
+
+```{r rule-hits}
+risk_types <- aggregate_by_risk_type(filtered)
+table_rule_hit_rates(risk_types, total_declarations = nrow(filtered))
+```
+
+# Conclusion
+
+The trend analysis covers `r stats$n` declarations across the specified period. Key observations and recommended actions should be documented for the compliance committee.
+
+---
+
+*Report generated on `r Sys.time()`.*
