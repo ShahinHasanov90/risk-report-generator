@@ -4,7 +4,7 @@ Version: 0.1.0
 Authors@R:
     person("Shahin", "Hasanov", email = "shahin@example.com",
            role = c("aut", "cre"))
-Description: Produces PDF and HTML regulatory compliance reports from customs
+Description: Produces PDF and HTML regulatory compliance reports from trade
     risk scoring data. Provides parameterized R Markdown templates for daily
     summaries, entity profiles, risk trend analysis, and audit documentation.
 License: MIT + file LICENSE

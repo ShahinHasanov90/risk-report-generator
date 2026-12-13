@@ -26,7 +26,7 @@ library(scales)
 
 # Overview
 
-This report summarises customs risk scoring results for **`r params$date`** using a risk threshold of **`r params$risk_threshold`**.
+This report summarises trade risk scoring results for **`r params$date`** using a risk threshold of **`r params$risk_threshold`**.
 
 ```{r load-data}
 scores <- load_risk_scores(params$data_path)

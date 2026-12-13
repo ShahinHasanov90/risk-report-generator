@@ -5,7 +5,7 @@
 
 ## Overview
 
-Automated customs risk assessment report generator. Produces PDF/HTML regulatory compliance reports from risk scoring data. Parameterized R Markdown templates for daily summaries, entity profiles, risk trend analysis, and audit documentation. Designed for customs administrations and compliance teams.
+Automated trade risk assessment report generator. Produces PDF/HTML regulatory compliance reports from risk scoring data. Parameterized R Markdown templates for daily summaries, entity profiles, risk trend analysis, and audit documentation. Designed for trade regulators and compliance teams.
 
 ## Report Types
 
